@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sujata Biswas – B.Tech CSE (AI & ML)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f1d33;--navy2:#18305a;--teal:#1b8a8f;--tealL:#d9eeef;--gold:#c8a25a;--paper:#f6f8fb;--text:#1c2a3f;--muted:#5b6b82;--line:#dde4ee}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--text);font:17px/1.7 'DM Sans',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Syne',sans-serif;line-height:1.08;letter-spacing:-.02em;color:var(--navy)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em 0;margin:-.06em 0}
+.c{display:inline-block;will-change:transform}
+/* startup */
+#boot{position:fixed;inset:0;z-index:99;display:grid;place-items:center;color:#fff}
+#boot .p{position:absolute;left:0;right:0;height:50.5%;background:var(--navy)}
+#boot .p1{top:0}#boot .p2{bottom:0;background:#0b1626}
+#boot .in{position:relative;text-align:center}
+#boot .name{font:800 clamp(2rem,8vw,5rem)/1.05 'Syne';color:#fff}
+#boot .role{color:#9fb2cc;margin-top:.6rem;font-size:.95rem;opacity:0}
+#boot .bar{width:min(280px,60vw);height:2px;background:#27406a;margin:1.6rem auto 0;overflow:hidden}
+#boot .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold))}
+#boot .count{margin-top:.8rem;font:600 .95rem 'Syne';color:#9fb2cc}
+/* chrome */
+#prog{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));transform:scaleX(0);transform-origin:left;z-index:60}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;backdrop-filter:blur(14px);background:rgba(246,248,251,.86);border-bottom:1px solid var(--line)}
+nav b{font:800 1.1rem 'Syne';color:var(--navy)}
+nav ul{display:flex;gap:1.6rem;list-style:none;padding:0}
+nav a{text-decoration:none;color:var(--muted);font-size:.95rem;position:relative}
+nav ul a::after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav ul a:hover{color:var(--navy)}nav ul a:hover::after{transform:scaleX(1)}
+@media(max-width:720px){nav ul{display:none}}
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--teal);border-radius:50%;pointer-events:none;z-index:98;opacity:0}
+@media(hover:none),(pointer:coarse){#cur{display:none}}
+section{padding:110px 5vw;max-width:1200px;margin:auto}
+/* hero */
+#hero{min-height:100vh;max-width:none;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem;padding-top:120px}
+#hero .txt{max-width:560px;justify-self:end}
+#hero h1{font-size:clamp(2.8rem,6.6vw,5.6rem)}
+#hero p{color:var(--muted);margin:1.4rem 0 2rem;max-width:44ch}
+.btn{display:inline-block;padding:.8rem 1.7rem;border-radius:99px;background:var(--navy);color:#fff;font-weight:500;text-decoration:none;margin:0 .6rem .6rem 0;transition:background .25s,color .25s}
+.btn:hover{background:var(--teal)}
+.btn.o{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.o:hover{background:var(--navy);color:#fff}
+#scene{height:min(78vh,620px);position:relative;border-radius:32px;overflow:hidden;background:linear-gradient(160deg,#eaf3f4,#dfe8f3)}
+#scene spline-viewer{width:100%;height:100%}
+.orbs,.ring{position:absolute;inset:0}
+.orbs i{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 28%,#7fd0d3,var(--teal) 45%,var(--navy2))}
+.orbs i:nth-child(3){background:radial-gradient(circle at 30% 28%,#f1dca9,var(--gold))}
+.ring svg{width:100%;height:100%}
+@media(max-width:860px){#hero{grid-template-columns:1fr}#hero .txt{justify-self:start}#scene{height:46vh}}
+/* marquee */
+.strip{overflow:hidden;border-block:1px solid var(--line);padding:1rem 0;background:#fff}
+.track{display:flex;width:max-content;gap:3rem;font:600 1.15rem 'Syne';color:var(--navy2)}
+.track span{display:flex;align-items:center;gap:3rem}
+.track span::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold)}
+/* generic */
+h2{font-size:clamp(2rem,5vw,3.5rem);margin-bottom:2.2rem}
+.about{display:grid;grid-template-columns:260px 1fr;gap:3rem;align-items:start}
+.avatar{aspect-ratio:1;border-radius:50% 50% 50% 8%;background:linear-gradient(140deg,var(--teal),var(--navy));display:grid;place-items:center;font:800 5rem 'Syne';color:#fff;box-shadow:16px 16px 0 var(--tealL)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.4rem;margin-top:1.4rem;color:var(--muted)}
+.facts dt{color:var(--teal);font-weight:500}
+.facts dd{margin:0}
+@media(max-width:760px){.about{grid-template-columns:1fr}.avatar{max-width:180px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.6rem;box-shadow:0 12px 32px rgba(15,29,51,.06)}
+.card h3{font-size:1.25rem;margin-bottom:.5rem}
+.card p{color:var(--muted);font-size:.97rem}
+.goals{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.7rem}
+.goals li{padding:.55rem 1.1rem;border:1px solid var(--line);border-radius:99px;color:var(--navy2);background:#fff}
+.note{margin-top:2.4rem;padding:1.6rem 2rem;border-left:4px solid var(--teal);background:var(--tealL);border-radius:0 20px 20px 0;font-size:1.15rem;color:var(--navy)}
+/* projects */
+.proj{display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden;padding:0;margin-bottom:1.4rem}
+.proj .shotw{overflow:hidden;min-height:240px}
+.proj .shot{height:120%;min-height:240px;background:linear-gradient(135deg,var(--navy),var(--teal) 70%,#7fd0d3);display:grid;place-items:center;font:800 2rem 'Syne';color:#fff;background-size:cover;background-position:center}
+.proj .body{padding:2rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.4rem}
+.tags span{font-size:.82rem;padding:.2rem .8rem;border-radius:99px;background:var(--tealL);color:var(--navy2)}
+@media(max-width:760px){.proj{grid-template-columns:1fr}}
+/* faq */
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;padding:1.2rem 0;font:600 1.15rem 'Syne';color:var(--navy);display:flex;justify-content:space-between;align-items:center}
+.faq-item button:focus-visible{outline:2px solid var(--teal)}
+.plus{color:var(--teal);font-size:1.7rem;line-height:1}
+.faq-item .a{height:0;overflow:hidden}
+.faq-item .a p{color:var(--muted);padding-bottom:1.3rem;max-width:62ch}
+/* contact */
+.dark{background:var(--navy)}
+.dark h2{color:#fff}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.dark .btn{background:#fff;color:var(--navy)}
+.dark .btn:hover{background:var(--gold)}
+.dark .btn.o{background:transparent;color:#fff;border-color:#4a628a}
+.dark .btn.o:hover{background:#fff;color:var(--navy)}
+form{display:grid;gap:1rem}
+input,textarea{width:100%;padding:.9rem 1.1rem;border-radius:14px;border:1px solid #2c4572;background:#14284a;color:#fff;font:inherit;transition:border-color .25s}
+input:focus,textarea:focus{outline:none;border-color:var(--teal)}
+::placeholder{color:#8ea3c2}
+textarea{min-height:140px;resize:vertical}
+button.btn{border:0;cursor:pointer;font:inherit;font-weight:500}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}
+footer{text-align:center;padding:2rem;color:#8ea3c2;font-size:.9rem;background:#0b1626}
+</style>
+</head>
+<body>
+
+<div id="boot" aria-hidden="true">
+  <div class="p p1"></div><div class="p p2"></div>
+  <div class="in">
+    <div class="name">Sujata Biswas</div>
+    <div class="role">B.Tech CSE (AI &amp; ML)</div>
+    <div class="bar"><i></i></div>
+    <div class="count"><span id="pct">0</span>%</div>
+  </div>
+</div>
+<div id="prog"></div>
+<div id="cur"></div>
+
+<nav>
+  <b>Sujata</b>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#interests">Interests</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="txt">
+    <h1 id="heroTitle">Hi, I’m Sujata. I build things to understand them.</h1>
+    <p>First-year B.Tech CSE (AI &amp; ML) student at Brainware University, learning C, web development and machine learning by making small, real projects.</p>
+    <a class="btn mag" href="#projects">See my projects</a>
+    <a class="btn o mag" href="#contact">Get in touch</a>
+  </div>
+  <div id="scene">
+    <div class="ring"><svg viewBox="0 0 400 400" fill="none"><circle cx="200" cy="200" r="150" stroke="#1b8a8f" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="4 10"/><circle cx="350" cy="200" r="7" fill="#c8a25a"/></svg></div>
+    <div class="orbs">
+      <i style="width:44%;aspect-ratio:1;left:28%;top:25%"></i>
+      <i style="width:16%;aspect-ratio:1;left:10%;top:62%"></i>
+      <i style="width:10%;aspect-ratio:1;left:76%;top:14%"></i>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section id="about">
+  <h2 class="rv">About me</h2>
+  <div class="about">
+    <div class="avatar" role="img" aria-label="Sujata Biswas">S</div>
+    <div>
+      <p>I’m curious, I ask questions when something is unclear, and I like understanding why something works instead of memorising answers. I’m at the start of my CSE journey and building my foundation one project at a time.</p>
+      <dl class="facts">
+        <dt>University</dt><dd>Brainware University</dd>
+        <dt>Department</dt><dd>Computer Science and Engineering</dd>
+        <dt>Specialization</dt><dd>Artificial Intelligence and Machine Learning</dd>
+        <dt>Level</dt><dd>First-year student</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="interests">
+  <h2 class="rv">What I’m into</h2>
+  <div class="grid">
+    <div class="card"><h3>C Programming</h3><p>Variables, loops, arrays, pointers, structures, recursion and file handling.</p></div>
+    <div class="card"><h3>Web Development</h3><p>HTML, CSS and JavaScript, building sites like my Student Productivity Hub.</p></div>
+    <div class="card"><h3>AI &amp; Machine Learning</h3><p>Exploring ML projects, with the goal of adding AI features to what I build.</p></div>
+    <div class="card"><h3>UI/UX Design</h3><p>Designing in Figma, including a bus-tracking app concept.</p></div>
+  </div>
+
+  <h2 class="rv" style="margin-top:5rem">What I’m learning next</h2>
+  <ul class="goals">
+    <li>Stronger C fundamentals</li><li>Python desktop apps</li><li>DBMS and databases</li>
+    <li>Data structures &amp; algorithms</li><li>Beginner web projects</li><li>AI/ML practical projects</li><li>Problem solving</li>
+  </ul>
+
+  <div class="grid" style="margin-top:3rem">
+    <div class="card"><h3>How I learn</h3><p>Simple English (Bengali + English works too), step-by-step solutions, practical examples, and always the “why” behind the “what”.</p></div>
+  </div>
+  <p class="note">Learn one thing properly, practise it, build something small, then move forward. The goal is to be better than I was yesterday.</p>
+</section>
+
+<section id="projects">
+  <h2 class="rv">Projects</h2>
+  <div id="projectList"></div>
+</section>
+
+<section id="faq">
+  <h2 class="rv">FAQ</h2>
+  <div class="faq-item"><button aria-expanded="false">What are you studying?<span class="plus">+</span></button><div class="a"><p>B.Tech in Computer Science and Engineering with a specialization in AI &amp; ML at Brainware University. I’m in my first year.</p></div></div>
+  <div class="faq-item"><button aria-expanded="false">What tech do you work with?<span class="plus">+</span></button><div class="a"><p>HTML, CSS and JavaScript for the web, C for programming fundamentals, and I’m starting Python and machine learning.</p></div></div>
+  <div class="faq-item"><button aria-expanded="false">What is StudySphere?<span class="plus">+</span></button><div class="a"><p>A study website I built to help students stay organised and learn. You can open it from the Projects section.</p></div></div>
+  <div class="faq-item"><button aria-expanded="false">Are you open to collaborating?<span class="plus">+</span></button><div class="a"><p>Yes. I’m happy to work on beginner-friendly web, Python and AI/ML projects with other students.</p></div></div>
+  <div class="faq-item"><button aria-expanded="false">How can I reach you?<span class="plus">+</span></button><div class="a"><p>Use the form below, or email sujatabiswas20007@gmail.com. You can also find me on GitHub and LinkedIn.</p></div></div>
+</section>
+
+<div class="dark">
+<section id="contact">
+  <h2 class="rv">Contact</h2>
+  <div class="contact">
+    <div>
+      <p style="color:#a9b9d1;margin-bottom:1.6rem">Have an idea, a question or a project to build together? Send a message.</p>
+      <a class="btn mag" href="mailto:sujatabiswas20007@gmail.com">Email me</a>
+      <a class="btn o mag" href="https://github.com/sujata-2007" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn o mag" href="https://www.linkedin.com/in/sujata-biswas-204084423" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <form id="form">
+      <input name="name" placeholder="Your name" required aria-label="Your name">
+      <input name="email" type="email" placeholder="Your email" required aria-label="Your email">
+      <textarea name="msg" placeholder="Your message" required aria-label="Your message"></textarea>
+      <button class="btn" type="submit">Send message</button>
+    </form>
+  </div>
+</section>
+</div>
+<footer>© 2026 Sujata Biswas</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.28/build/spline-viewer.js"></script>
+<script>
+/* ===== EDIT HERE ===== */
+// Paste your Spline "Code export > Viewer" URL (like https://prod.spline.design/xxxx/scene.splinecode)
+const SPLINE_URL = "";
+
+// Add new projects here. Each one appears automatically.
+const PROJECTS = [
+  {
+    title: "StudySphere",
+    desc: "A study website that helps students stay organised and learn in one place.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    link: "https://study-sphere.gt.tc/",
+    image: "" // optional: screenshot path or URL
+  }
+  // { title: "My next project", desc: "...", tags: ["Python"], link: "#", image: "" },
+];
+const SKILLS = ["C Programming","HTML","CSS","JavaScript","Python (learning)","Machine Learning","Figma","GSAP"];
+/* ===================== */
+
+gsap.registerPlugin(ScrollTrigger);
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+// Spline
+if (SPLINE_URL) {
+  const v = document.createElement("spline-viewer");
+  v.setAttribute("url", SPLINE_URL);
+  $(".orbs").remove(); $(".ring").remove();
+  $("#scene").appendChild(v);
+}
+
+// Projects
+PROJECTS.forEach(p => {
+  const el = document.createElement("article");
+  el.className = "card proj";
+  const bg = p.image ? `style="background-image:url('${p.image}')"` : "";
+  el.innerHTML = `<div class="shotw"><div class="shot" ${bg}>${p.image ? "" : p.title}</div></div>
+    <div class="body"><h3>${p.title}</h3><p>${p.desc}</p>
+    <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join("")}</div>
+    <a class="btn mag" href="${p.link}" target="_blank" rel="noopener">Visit website</a></div>`;
+  $("#projectList").appendChild(el);
+});
+
+// Skills strip (duplicated for a seamless loop)
+$("#track").innerHTML = [0, 1].map(() => SKILLS.map(s => `<span>${s}</span>`).join("")).join("");
+
+// Contact form -> opens the visitor's email app
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const body = `${f.get("msg")}\n\nFrom: ${f.get("name")} (${f.get("email")})`;
+  location.href = "mailto:sujatabiswas20007@gmail.com?subject=" + encodeURIComponent("Portfolio message from " + f.get("name")) + "&body=" + encodeURIComponent(body);
+});
+
+// FAQ accordion (animated height)
+$$(".faq-item").forEach(it => {
+  const b = $("button", it), a = $(".a", it), plus = $(".plus", it);
+  b.addEventListener("click", () => {
+    const open = it.classList.toggle("open");
+    b.setAttribute("aria-expanded", open);
+    gsap.to(a, {height: open ? "auto" : 0, duration: reduce ? 0 : .45, ease: "power3.inOut"});
+    gsap.to(plus, {rotation: open ? 45 : 0, duration: reduce ? 0 : .3});
+  });
+});
+
+// Split text into words > characters (for masked reveals)
+function split(el) {
+  const t = el.textContent; el.setAttribute("aria-label", t); el.textContent = "";
+  t.split(" ").forEach((w, i, a) => {
+    const W = document.createElement("span"); W.className = "w"; W.setAttribute("aria-hidden", "true");
+    [...w].forEach(ch => { const c = document.createElement("span"); c.className = "c"; c.textContent = ch; W.appendChild(c); });
+    el.appendChild(W);
+    if (i < a.length - 1) el.appendChild(document.createTextNode(" "));
+  });
+  return $$(".c", el);
+}
+
+// Interactions that work any time
+function interactions() {
+  // scroll progress + nav hide on scroll down
+  gsap.to("#prog", {scaleX: 1, ease: "none", scrollTrigger: {start: 0, end: "max", scrub: .3}});
+  ScrollTrigger.create({start: 0, end: "max", onUpdate: s =>
+    gsap.to("nav", {yPercent: s.direction === 1 && s.scroll() > 240 ? -100 : 0, duration: .35, overwrite: true})});
+  // skills strip
+  gsap.to("#track", {xPercent: -50, duration: 28, ease: "none", repeat: -1});
+  if (!fine) return;
+  // custom cursor ring
+  const cur = $("#cur"), qx = gsap.quickTo(cur, "x", {duration: .35, ease: "power3"}), qy = gsap.quickTo(cur, "y", {duration: .35, ease: "power3"});
+  addEventListener("mousemove", e => { gsap.to(cur, {opacity: 1, duration: .3}); qx(e.clientX); qy(e.clientY); });
+  $$("a,button,.card,summary").forEach(el => {
+    el.addEventListener("mouseenter", () => gsap.to(cur, {scale: 1.8, backgroundColor: "rgba(27,138,143,.12)", duration: .25}));
+    el.addEventListener("mouseleave", () => gsap.to(cur, {scale: 1, backgroundColor: "rgba(27,138,143,0)", duration: .25}));
+  });
+  // magnetic buttons
+  $$(".mag").forEach(b => {
+    b.addEventListener("mousemove", e => {
+      const r = b.getBoundingClientRect();
+      gsap.to(b, {x: (e.clientX - r.left - r.width / 2) * .25, y: (e.clientY - r.top - r.height / 2) * .35, duration: .3});
+    });
+    b.addEventListener("mouseleave", () => gsap.to(b, {x: 0, y: 0, duration: .7, ease: "elastic.out(1,.4)"}));
+  });
+  // 3D tilt on cards
+  $$(".card").forEach(c => {
+    c.addEventListener("mousemove", e => {
+      const r = c.getBoundingClientRect();
+      gsap.to(c, {rotationY: ((e.clientX - r.left) / r.width - .5) * 8, rotationX: ((e.clientY - r.top) / r.height - .5) * -8, transformPerspective: 900, duration: .4});
+    });
+    c.addEventListener("mouseleave", () => gsap.to(c, {rotationX: 0, rotationY: 0, duration: .6, ease: "power3.out"}));
+  });
+  // hero mouse parallax
+  $("#hero").addEventListener("mousemove", e => {
+    const mx = e.clientX / innerWidth - .5, my = e.clientY / innerHeight - .5;
+    gsap.to(".orbs", {x: mx * 40, y: my * 40, duration: 1});
+    gsap.to(".ring", {x: mx * -26, y: my * -26, duration: 1.2});
+  });
+}
+
+// Reveal-on-scroll effects
+function scrollFx() {
+  $$(".rv").forEach(h => {
+    const ch = split(h);
+    gsap.from(ch, {yPercent: 110, duration: .8, stagger: .025, ease: "power4.out", scrollTrigger: {trigger: h, start: "top 88%"}});
+  });
+  const items = ".card, .goals li, .note, .faq-item, .about .avatar, .facts";
+  gsap.set(items, {opacity: 0, y: 40});
+  ScrollTrigger.batch(items, {start: "top 90%", onEnter: b => gsap.to(b, {opacity: 1, y: 0, stagger: .1, duration: .8, ease: "power3.out", overwrite: true})});
+  $$(".proj .shot").forEach(s => gsap.to(s, {yPercent: -16, ease: "none", scrollTrigger: {trigger: s.parentElement, scrub: true}}));
+  gsap.to("#scene", {yPercent: -7, ease: "none", scrollTrigger: {trigger: "#hero", scrub: true, start: "top top", end: "bottom top"}});
+}
+
+// Hero entrance
+function heroIn(chars) {
+  const t = gsap.timeline();
+  if (chars) t.to(chars, {yPercent: 0, duration: 1, stagger: .02, ease: "power4.out"});
+  t.from("#hero .txt p", {y: 24, opacity: 0, duration: .8}, "-=.6")
+   .from("#hero .btn", {y: 24, opacity: 0, duration: .7, stagger: .1}, "-=.6")
+   .from("#scene", {clipPath: "inset(12% 12% 12% 12% round 32px)", scale: .94, opacity: 0, duration: 1.2, ease: "power3.out"}, 0.1);
+  gsap.to(".ring", {rotation: 360, duration: 40, repeat: -1, ease: "none"});
+  gsap.to(".orbs i", {y: "random(-26,26)", x: "random(-18,18)", duration: "random(2.5,4.2)", repeat: -1, yoyo: true, ease: "sine.inOut", stagger: .4});
+}
+
+// Startup sequence
+const boot = $("#boot");
+const heroChars = split($("#heroTitle"));
+interactions();
+if (reduce) {
+  boot.remove(); scrollFx();
+} else {
+  gsap.set(heroChars, {yPercent: 110});
+  const bootChars = split($("#boot .name")); gsap.set(bootChars, {yPercent: 110});
+  const c = {v: 0}, pct = $("#pct");
+  gsap.timeline()
+    .to(bootChars, {yPercent: 0, duration: .8, stagger: .05, ease: "power4.out"})
+    .to("#boot .role", {opacity: 1, y: 0, duration: .6}, "-=.3")
+    .to(c, {v: 100, duration: 1.7, ease: "power2.inOut", onUpdate: () => pct.textContent = Math.round(c.v)}, .3)
+    .to("#boot .bar i", {width: "100%", duration: 1.7, ease: "power2.inOut"}, .3)
+    .to("#boot .in", {opacity: 0, y: -24, duration: .4}, "+=.2")
+    .addLabel("open")
+    .to("#boot .p1", {yPercent: -100, duration: 1, ease: "power4.inOut"}, "open")
+    .to("#boot .p2", {yPercent: 100, duration: 1, ease: "power4.inOut"}, "open")
+    .add(() => { heroIn(heroChars); }, "open+=.45")
+    .add(() => { scrollFx(); boot.remove(); }, "open+=1.05");
+}
+if (reduce) heroIn(null);
+</script>
+</body>
+</html>
